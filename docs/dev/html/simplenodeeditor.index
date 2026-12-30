@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE QDOCINDEX>
+<INDEX url="" title="SimpleNodeEditor Project" version="" project="SimpleNodeEditor">
+    <namespace name="" status="active" access="public" module="simplenodeeditor">
+        <class name="NodeGraphicsView" href="nodegraphicsview.html" status="active" access="public" location="nodegraphicsview.h" filepath="C:/Work/Programming/Ivanov/New/NodeEditorElectron/src/nodegraphicsview.h" lineno="10" documented="true" bases="QGraphicsView" module="SimpleNodeEditor" brief="Основной класс для взаимодействия с пользователем">
+            <function name="NodeGraphicsView" fullname="NodeGraphicsView::NodeGraphicsView" href="nodegraphicsview.html#NodeGraphicsView" status="active" access="public" location="nodegraphicsview.h" filepath="C:/Work/Programming/Ivanov/New/NodeEditorElectron/src/nodegraphicsview.h" lineno="14" documented="true" meta="constructor" signature="NodeGraphicsView(QWidget *parent)">
+                <parameter type="QWidget *" name="parent" default="nullptr"/>
+            </function>
+            <function name="appearance" fullname="NodeGraphicsView::appearance" href="nodegraphicsview.html#appearance" status="active" access="public" location="nodegraphicsview.h" filepath="C:/Work/Programming/Ivanov/New/NodeEditorElectron/src/nodegraphicsview.h" lineno="28" documented="true" meta="plain" const="true" type="NodeEditorAppearance" brief="Возвращает текущую цветовую схему редактора" signature="NodeEditorAppearance appearance() const"/>
+            <function name="setAppearance" fullname="NodeGraphicsView::setAppearance" href="nodegraphicsview.html#setAppearance" status="active" access="public" location="nodegraphicsview.h" filepath="C:/Work/Programming/Ivanov/New/NodeEditorElectron/src/nodegraphicsview.h" lineno="26" documented="true" meta="plain" type="void" brief="Применяет новые цвета ко всем нодам и соединениям" signature="void setAppearance(const NodeEditorAppearance &amp;appearance)">
+                <parameter type="const NodeEditorAppearance &amp;" name="appearance" default=""/>
+            </function>
+            <function name="setBackgroundPattern" fullname="NodeGraphicsView::setBackgroundPattern" href="nodegraphicsview.html#setBackgroundPattern" status="active" access="public" location="nodegraphicsview.h" filepath="C:/Work/Programming/Ivanov/New/NodeEditorElectron/src/nodegraphicsview.h" lineno="24" documented="true" meta="plain" type="void" brief="Изменяет рисунок фона сцены" signature="void setBackgroundPattern(NodeScene::BackgroundPattern pattern)">
+                <parameter type="NodeScene::BackgroundPattern" name="pattern" default=""/>
+            </function>
+            <function name="setSceneSize" fullname="NodeGraphicsView::setSceneSize" href="nodegraphicsview.html#setSceneSize" status="active" access="public" location="nodegraphicsview.h" filepath="C:/Work/Programming/Ivanov/New/NodeEditorElectron/src/nodegraphicsview.h" lineno="22" documented="true" meta="plain" type="void" brief="Устанавливает размер рабочей области сцены. width и height задают ширину и высоту в координатах сцены" signature="void setSceneSize(qreal width, qreal height)">
+                <parameter type="qreal" name="width" default=""/>
+                <parameter type="qreal" name="height" default=""/>
+            </function>
+            <function name="wheelEvent" fullname="NodeGraphicsView::wheelEvent" href="nodegraphicsview.html#wheelEvent" status="active" access="public" location="nodegraphicsview.h" filepath="C:/Work/Programming/Ivanov/New/NodeEditorElectron/src/nodegraphicsview.h" lineno="15" documented="true" meta="plain" virtual="virtual" override="true" type="void" signature="void wheelEvent(QWheelEvent *event) override">
+                <parameter type="QWheelEvent *" name="event" default=""/>
+            </function>
+        </class>
+        <page name="index.html" href="index.html" status="active" location="index.qdoc" filepath="C:/Work/Programming/Ivanov/New/NodeEditorElectron/docs/dev/index.qdoc" lineno="1" documented="true" subtype="page" title="Документация проекта SimpleNodeEditor" fulltitle="Документация проекта SimpleNodeEditor" subtitle="" brief="Документация разработчика проекта SimpleNodeEditor">
+            <contents name="4969e2f5" title="Классы" level="1"/>
+            <contents name="21f62758" title="Пример использования" level="1"/>
+        </page>
+        <module name="SimpleNodeEditor" href="simplenodeeditor-module.html" status="internal" seen="false" title=""/>
+    </namespace>
+</INDEX>

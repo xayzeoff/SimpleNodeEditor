@@ -1,0 +1,60 @@
+/*!
+    \page index.html
+    \title Документация проекта SimpleNodeEditor
+    \brief Документация разработчика проекта SimpleNodeEditor.
+
+    Проект создан с использованием \l{https://doc.qt.io/qt-6/} {фреймворка Qt6}.
+
+    \section1 Классы
+    \table
+        \header
+            \li Имя класса
+            \li Описание
+        \row
+            \li NodeGraphicsView
+            \li Основной класс для взаимодействия с пользователем.
+        \row
+            \li NodeScene
+            \li Графическая сцена.
+        \row
+            \li NodeItem
+            \li Класс описывающий один элемент (ноду).
+        \row
+            \li PinItem
+            \li Класс входных и выходных пинов.
+        \row
+            \li ConnectionItem
+            \li Класс соединительной линии.
+
+    \endtable
+
+    \section1 Пример использования
+
+    \code
+    #include "nodegraphicsview.h"
+
+    NodeGraphicsView* view = new NodeGraphicsView(&mainWindow);
+    mainWindow.setCentralWidget(view);
+
+    view->registerNodeType("Группа 2", "Добавить Slider", [](QGraphicsScene* s, const QPointF& pos){
+        auto* slider = new QSlider(Qt::Horizontal);
+        slider->setRange(0, 100);
+
+        auto* node = new NodeItem("Приемник", slider);
+        node->addInputPin("In");
+
+        // Логика ползунка
+        if (PinItem* inPin = node->inputPin(0)) {
+            inPin->setCallback([slider](int value) {
+                slider->setValue(value);
+            });
+        }
+
+        s->addItem(node);
+        node->setPos(pos);
+
+    });
+    \endcode
+
+
+*/

@@ -1,0 +1,32 @@
+include(C:/Qt/6.10.1/mingw_64/doc/global/html-config.qdocconf)
+include(C:/Qt/6.10.1/mingw_64/doc/global/html-header-offline.qdocconf)
+
+project = SimpleNodeEditor
+description =  SimpleNodeEditor Project
+
+
+sourcedirs += . \
+                ../../src
+
+
+headerdirs += ../../src
+
+headers.filextensions = "*.h *.hpp"
+sources.filextensions = "*.cpp *.qdoc"
+
+
+
+includepaths += -I../../src \
+                -IC:/Qt/6.10.1/mingw_64/include \
+                -IC:/Qt/6.10.1/mingw_64/include/QtCore \
+                -IC:/Qt/6.10.1/mingw_64/include/QtGui \
+                -IC:/Qt/6.10.1/mingw_64/include/QtWidgets
+
+outputdir = ./html
+outputformats = HTML
+HTML.stylesheets += ./custom.css
+HTML.headerstyles += "<link rel=\"stylesheet\" type=\"text/css\" href=\"style/custom.css\" />\n"
+
+
+navigation.homepage = "index.html"
+navigation.hometitle = "SimpleNodeEditor"

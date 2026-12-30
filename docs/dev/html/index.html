@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- index.qdoc -->
+  <meta name="description" content="Документация разработчика проекта SimpleNodeEditor.">
+  <title>Документация проекта SimpleNodeEditor | SimpleNodeEditor</title>
+  <link rel="stylesheet" type="text/css" href="style/offline.css" />
+<link rel="stylesheet" type="text/css" href="style/custom.css" />
+</head>
+<body>
+<div class="header" id="qtdocheader">
+    <div class="main">
+    <div class="main-rounded">
+        <div class="navigationbar">
+        <ul>
+<li><a href="index.html">SimpleNodeEditor</a></li>
+<li>Документация проекта SimpleNodeEditor</li>
+    </ul>
+    </div>
+</div>
+<div class="content">
+<div class="line">
+<div class="content mainContent">
+<h1 class="title">Документация проекта SimpleNodeEditor</h1>
+<!-- $$$index.html-description -->
+<div class="descr" id="details">
+<p>Проект создан с использованием <a href="https://doc.qt.io/qt-6/">фреймворка Qt6</a>.</p>
+<h2 id="4969e2f5">Классы</h2>
+<div class="table"><table class="generic">
+ <thead><tr class="qt-style"><th >Имя класса</th><th >Описание</th></tr></thead>
+<tr valign="top" class="odd"><td ><a href="nodegraphicsview.html" translate="no">NodeGraphicsView</a></td><td >Основной класс для взаимодействия с пользователем.</td></tr>
+<tr valign="top" class="even"><td >NodeScene</td><td >Графическая сцена.</td></tr>
+<tr valign="top" class="odd"><td >NodeItem</td><td >Класс описывающий один элемент (ноду).</td></tr>
+<tr valign="top" class="even"><td >PinItem</td><td >Класс входных и выходных пинов.</td></tr>
+<tr valign="top" class="odd"><td >ConnectionItem</td><td >Класс соединительной линии.</td></tr>
+</table></div>
+<h2 id="21f62758">Пример использования</h2>
+<pre class="cpp" translate="no"><span class="preprocessor">#include &quot;nodegraphicsview.h&quot;</span>
+
+NodeGraphicsView<span class="operator">*</span> view <span class="operator">=</span> <span class="keyword">new</span> NodeGraphicsView(<span class="operator">&amp;</span>mainWindow);
+mainWindow<span class="operator">.</span>setCentralWidget(view);
+
+view<span class="operator">-</span><span class="operator">&gt;</span>registerNodeType(<span class="string">&quot;Группа 2&quot;</span><span class="operator">,</span> <span class="string">&quot;Добавить Slider&quot;</span><span class="operator">,</span> <span class="operator">[</span><span class="operator">]</span>(<span class="type">QGraphicsScene</span><span class="operator">*</span> s<span class="operator">,</span> <span class="keyword">const</span> <span class="type">QPointF</span><span class="operator">&amp;</span> pos){
+    <span class="keyword">auto</span><span class="operator">*</span> slider <span class="operator">=</span> <span class="keyword">new</span> <span class="type">QSlider</span>(<span class="type">Qt</span><span class="operator">::</span>Horizontal);
+    slider<span class="operator">-</span><span class="operator">&gt;</span>setRange(<span class="number">0</span><span class="operator">,</span> <span class="number">100</span>);
+
+    <span class="keyword">auto</span><span class="operator">*</span> node <span class="operator">=</span> <span class="keyword">new</span> NodeItem(<span class="string">&quot;Приемник&quot;</span><span class="operator">,</span> slider);
+    node<span class="operator">-</span><span class="operator">&gt;</span>addInputPin(<span class="string">&quot;In&quot;</span>);
+
+    <span class="comment">// Логика ползунка</span>
+    <span class="keyword">if</span> (PinItem<span class="operator">*</span> inPin <span class="operator">=</span> node<span class="operator">-</span><span class="operator">&gt;</span>inputPin(<span class="number">0</span>)) {
+        inPin<span class="operator">-</span><span class="operator">&gt;</span>setCallback(<span class="operator">[</span>slider<span class="operator">]</span>(<span class="type">int</span> value) {
+            slider<span class="operator">-</span><span class="operator">&gt;</span>setValue(value);
+        });
+    }
+
+    s<span class="operator">-</span><span class="operator">&gt;</span>addItem(node);
+    node<span class="operator">-</span><span class="operator">&gt;</span>setPos(pos);
+
+});</pre>
+</div>
+<!-- @@@index.html -->
+</body>
+</html>
